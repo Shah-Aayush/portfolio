@@ -1,53 +1,16 @@
-# Aayush Shah — Portfolio
+# shah-aayush.github.io
 
-Personal portfolio + writing. Built with [Astro](https://astro.build), deployed on Cloudflare Pages.
+Source for [my site](https://shah-aayush.github.io). Built with [Astro](https://astro.build): one HTML page, one small
+script, one font file, no UI framework.
 
-## Develop
+- The name in the hero is real text. Its lower half is 44 thin strips of the same word, each drifting a little.
+- "Let an agent show you around" is a scripted tour. It is a small imitation of [Periscope](https://github.com/Shah-Aayush/periscope).
+- With reduced motion turned on, everything still works and nothing moves on its own.
 
 ```bash
 npm install
-npm run dev        # local preview at http://localhost:4321
+npm run dev      # local preview
+npm run deploy   # build and publish
 ```
 
-## Build
-
-```bash
-npm run build      # outputs static site to ./dist
-npm run preview    # preview the production build
-```
-
-## Adding a blog post
-
-Drop a Markdown file in `src/content/blog/`. Frontmatter:
-
-```yaml
----
-title: "Post title"
-description: "One-line summary."
-date: 2026-06-13
-draft: false   # optional; true hides it from the list
----
-```
-
-## Deploy (Cloudflare Pages)
-
-Connect this GitHub repo in the Cloudflare dashboard:
-
-- **Framework preset:** Astro
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-
-Every push to `main` auto-builds and deploys. A custom domain can be attached
-later under Pages → Custom domains (no rebuild needed).
-
-## Structure
-
-```
-src/
-  layouts/Base.astro        shared shell (head, nav, footer, scroll-reveal)
-  pages/index.astro         homepage
-  pages/blog/               blog list + post template
-  content/blog/             Markdown posts
-  styles/global.css         the whole design system
-public/                     static assets (favicon, future resume.pdf)
-```
+Posts are Markdown files in `src/content/blog/`. `draft: true` keeps a post out of the published site.

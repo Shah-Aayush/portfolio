@@ -1,146 +1,486 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const experience = [
-  {
-    role: 'Software Developer',
-    org: 'IBM',
-    period: 'Mar 2024 — Present',
-    detail:
-      'Build systems and infrastructure across endpoint software and cloud microservices — a production-grade multithreaded C++ agent, CI/CD automation, and containerized developer environments. Cut developer setup for a 50-microservice product from two weeks to under an hour, and migrated analytical workloads to Postgres / RedShift on OpenShift with significant storage and query-performance gains.',
-  },
-  {
-    role: 'Software Engineer',
-    org: 'Marwiz',
-    period: 'Jul 2023 — Feb 2024',
-    detail:
-      'Built a Flutter TV application that lifted user engagement ~20% and cut production cost ~20% by removing hardware dependencies. Added caching and background-cleanup mechanisms for faster startup and bounded, stable storage in production.',
-  },
-  {
-    role: 'Mobile Intern',
-    org: 'Toddle',
-    period: 'Jan 2023 — Jun 2023',
-    detail:
-      'Designed Fastlane and Xcode Cloud workflows to automate mobile build and release pipelines, and performed mobile VAPT testing — fixing vulnerabilities to strengthen the app’s security posture.',
-  },
+const mail = 'aayushshah.career@gmail.com';
+const pr = (repo: string, n: number) => `https://github.com/${repo}/pull/${n}`;
+const strips = Array.from({ length: 44 }, (_, i) => i);
+
+const works = ['Claude Code', 'Codex', 'Cursor', 'VS Code', 'Gemini CLI', 'Claude Desktop', 'Windsurf'];
+
+const sql = [
+  { code: 'GRANT analyst TO maya WITH INHERIT TRUE;', what: 'Role permissions, Postgres 16', n: 9132 },
+  { code: 'SELECT 0x1F, 0o17, 0b101;', what: 'Hex, octal and binary numbers, Postgres 16', n: 9183 },
+  { code: 'ALTER TABLE logs ALTER COLUMN body\n  SET STATISTICS DEFAULT;', what: 'Planner statistics, Postgres 17', n: 9326 },
+  { code: 'CREATE TABLE logs (\n  body text STORAGE external COMPRESSION lz4\n);', what: 'How big columns are stored', n: 8968 },
 ];
 
-const projects = [
-  {
-    name: 'Diamond Edge Detection',
-    blurb:
-      'A deep-learning edge-detection method built on the U-2-Net architecture. Recognized at a hackathon.',
-    href: 'https://github.com/NavraDhup/U-2-net',
-    tag: 'Deep Learning',
-  },
+const jobs = [
+  { org: 'IBM', role: 'Software Engineer', when: '2024 to now', what: 'Cut new-developer setup from two weeks to under an hour, for a product made of 50 services. Built a voice AI agent that handles live phone calls on its own, in English and Spanish. Also work on a security agent for Windows, in C++.' },
+  { org: 'Marwiz', role: 'Software Engineer', when: '2023 to 2024', what: 'A TV app that no longer needed its own hardware box. Production cost fell about 20% and engagement rose about 20%.' },
+  { org: 'Toddle', role: 'Software Engineer Intern', when: '2023', what: 'One-step mobile releases, and fixes for what the security tests found.' },
 ];
 
-const skills = [
-  { label: 'Languages', items: ['C++17', 'C', 'Python', 'Go', 'Java 11/17', 'SQL', 'Shell'] },
-  { label: 'Systems & Debugging', items: ['WinDbg', 'gdb', 'ETW', 'crash-dump analysis', 'Win32 APIs', 'multithreading'] },
-  { label: 'Cloud & Infra', items: ['Docker', 'Kubernetes', 'OpenShift', 'CI/CD', 'GitHub Actions', 'Jenkins'] },
-  { label: 'Data & Databases', items: ['PostgreSQL', 'RedShift', 'SQL optimization', 'data processing'] },
-  { label: 'AI-assisted Engineering', items: ['LLM-assisted workflows', 'prompt & context engineering', 'agentic workflows', 'tool orchestration'] },
-];
-
-const socials = [
-  { label: 'GitHub', href: 'https://github.com/Shah-Aayush' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/aayushtheapple' },
-  { label: 'LeetCode', href: 'https://leetcode.com/u/aayushtheapple/' },
-  { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/14343554/aayush-shah' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@aayushtheapple' },
-  { label: 'Email', href: 'mailto:aayushshah.career@gmail.com' },
+const early = [
+  { name: 'banking-management', what: 'Desktop banking app in Python' },
+  { name: 'Computer-Networks-Notes', what: 'Lecture notes, shared for other students' },
+  { name: 'RestaurantManagementSystem', what: 'Data structures project in C' },
 ];
 ---
 
-<Base>
-  <!-- Hero -->
-  <section class="hero">
-    <h1>Aayush Shah</h1>
-    <p class="lede">
-      Software engineer building reliable systems, infrastructure, and developer tooling.
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#contact">Get in touch</a>
-      <a class="btn" href="https://github.com/Shah-Aayush" target="_blank" rel="noopener">GitHub →</a>
-    </div>
-  </section>
+<Base theme="#d5e4e8">
+  <header class="hero" id="top">
+    <nav class="nav wrap" aria-label="Main">
+      <ul>
+        <li><a href="#periscope">Periscope</a></li>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#work">Work</a></li>
+      </ul>
+      <a href="#contact">Contact</a>
+    </nav>
 
-  <!-- About -->
-  <section id="about">
-    <div class="eyebrow reveal-s">About</div>
-    <p class="reveal-s" style="color: var(--text-soft); font-size: 1.05rem; max-width: 60ch;">
-      I’m a software engineer at IBM, focused on build reliability, performance, and debugging across
-      C++ systems, cloud microservices, and databases. I like turning slow, fragile workflows into fast,
-      reproducible ones — and I’m currently going deep on machine learning to build at the intersection
-      of systems and AI.
-    </p>
-  </section>
+    <p class="claim wrap">I make AI agents work in real systems.</p>
 
-  <!-- Experience -->
-  <section id="work">
-    <div class="eyebrow reveal-s">Experience</div>
-    {experience.map((job) => (
-      <div class="row reveal-s">
-        <h2>{job.role}</h2>
-        <span class="meta">{job.period}</span>
-        <span class="org">{job.org}</span>
-        <p class="detail">{job.detail}</p>
+    <div class="surface">
+      <h1 class="name wrap"><span class="l1">Aayush</span> <span class="l2">Shah</span></h1>
+      <div class="sea" aria-hidden="true">
+        <svg class="wave" viewBox="0 0 2400 12" preserveAspectRatio="none"><path d="M0 6 Q50 0 100 6 T200 6 T300 6 T400 6 T500 6 T600 6 T700 6 T800 6 T900 6 T1000 6 T1100 6 T1200 6 T1300 6 T1400 6 T1500 6 T1600 6 T1700 6 T1800 6 T1900 6 T2000 6 T2100 6 T2200 6 T2300 6 T2400 6 V12 H0 Z" /></svg>
       </div>
-    ))}
-  </section>
+      <div class="sunk wrap" aria-hidden="true">
+        {strips.map((i) => <span class="strip" style={`--i:${i}`}><span class="drift"><span class="slice"><span class="l1">Aayush</span> <span class="l2">Shah</span></span></span></span>)}
+      </div>
+    </div>
 
-  <!-- Projects -->
-  <section id="projects">
-    <div class="eyebrow reveal-s">Selected Projects</div>
-    {projects.map((p) => (
-      <a class="card reveal-s" href={p.href} target="_blank" rel="noopener">
-        <div class="top">
-          <h3>{p.name}</h3>
-          <span class="meta" style="color: var(--text-faint);">{p.tag}</span>
+    <div class="below wrap">
+      <p>I'm a software engineer at IBM in Bengaluru. I build tools that let AI agents do real work, and I fix the Postgres tools other engineers rely on.</p>
+      <div class="cta">
+        <button class="btn btn-go" id="tour-start" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 6-6 2.2L6.6 15z" fill="currentColor" /></svg>
+          Let an agent show you around
+        </button>
+        <a class="btn btn-line" href="https://github.com/Shah-Aayush">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band d2" id="periscope">
+      <div class="wrap peri">
+        <div class="peri-head">
+          <h2>I built Periscope so AI agents can use your real browser.</h2>
+          <p class="lede">AI coding agents can write a web page but usually can't see it. Periscope lets them open it in your own Chrome, click through it and find out what broke, while you watch.</p>
         </div>
-        <p>{p.blurb}</p>
-        <span class="arrow">View on GitHub →</span>
-      </a>
-    ))}
-    <p class="reveal-s" style="margin-top: 18px; color: var(--text-faint); font-size: 15px;">
-      More on <a class="accent" href="https://github.com/Shah-Aayush" target="_blank" rel="noopener">GitHub</a>.
-    </p>
-  </section>
 
-  <!-- Skills -->
-  <section id="skills">
-    <div class="eyebrow reveal-s">Skills</div>
-    {skills.map((g) => (
-      <div class="skillgroup reveal-s">
-        <div class="label">{g.label}</div>
-        <div class="chips">
-          {g.items.map((s) => <span class="chip">{s}</span>)}
+        <figure>
+          <div class="screen">
+          <video id="peri-video" muted loop playsinline preload="none" width="1280" height="720" poster="/media/periscope-poster.webp" aria-label="Demo: Periscope finds the errors on a page, fills in a form, then stops when told to">
+            <source src="/media/periscope.mp4" type="video/mp4" />
+          </video>
+          <button class="vid" id="peri-toggle" type="button" hidden>Pause</button>
+          </div>
+          <figcaption>Recorded in a real browser. The AI's replies are scripted so the demo can be repeated.</figcaption>
+        </figure>
+
+        <ul class="facts">
+          <li><h3>Already signed in</h3><p>It uses the tabs and logins you have open. When a site asks for a code, it hands over to you and waits.</p></li>
+          <li><h3>You stay in charge</h3><p>A labelled cursor shows every move. One click on Stop ends it.</p></li>
+          <li><h3>Finds the cause</h3><p>It reads errors and failed requests from the moment a page loads, and hides passwords and keys.</p></li>
+        </ul>
+
+        <div class="peri-foot">
+          <p>Works with {works.slice(0, -1).join(', ')} and {works.at(-1)}.</p>
+          <div class="cta">
+            <a class="btn btn-go" href="https://github.com/Shah-Aayush/periscope">Get Periscope</a>
+            <a class="btn btn-line" href="https://github.com/Shah-Aayush/periscope/blob/main/docs/features.md">See every feature</a>
+          </div>
         </div>
       </div>
-    ))}
-  </section>
+    </section>
 
-  <!-- Education -->
-  <section id="education">
-    <div class="eyebrow reveal-s">Education</div>
-    <div class="row reveal-s">
-      <h2>B.Tech, Computer Science & Engineering</h2>
-      <span class="meta">2019 — 2023</span>
-      <span class="org">Nirma University · 8.1 GPA</span>
-    </div>
-  </section>
+    <section class="band d3" id="open-source">
+      <div class="wrap">
+        <div class="os-head">
+          <h2>Fixes inside tools other engineers rely on.</h2>
+          <p class="lede">All of these were reviewed and merged by the people who run each project.</p>
+        </div>
 
-  <!-- Contact -->
-  <section id="contact">
-    <div class="eyebrow reveal-s">Contact</div>
-    <p class="reveal-s" style="color: var(--text-soft); max-width: 50ch;">
-      Open to interesting problems in systems, infrastructure, and AI. The fastest way to reach me:
-    </p>
-    <div class="socials reveal-s">
-      {socials.map((s) => (
-        <a href={s.href} target={s.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener">{s.label} ↗</a>
-      ))}
+        <article class="case" id="pgx">
+          <div class="case-text">
+            <p class="repo"><a href="https://github.com/jackc/pgx">pgx</a> connects Go programs to Postgres. 14k stars.</p>
+            <h3>Stopped one order being saved twice</h3>
+            <p>If the connection dropped just after a write was sent, pgx said it was safe to try again. The first write may already have gone through, so the retry could save it twice. Now pgx reports the error and lets the program decide.</p>
+            <p><a href={pr('jackc/pgx', 2702)}>Read the merged fix</a></p>
+          </div>
+          <div class="sim" id="sim" data-mode="before">
+            <div class="sim-bar">
+              <div class="seg" role="group" aria-label="Version to play">
+                <button type="button" data-mode="before" aria-pressed="true">Before</button>
+                <button type="button" data-mode="after" aria-pressed="false">After my fix</button>
+              </div>
+              <button type="button" class="replay" id="sim-replay">Replay</button>
+            </div>
+            <div class="stage" aria-hidden="true">
+              <div class="node">Your app</div>
+              <div class="wire"><span class="cut"></span><span class="packet">Save order 42</span></div>
+              <div class="node db">Postgres
+                <ol class="rows"><li class="row r1">Order 42</li><li class="row r2">Order 42</li></ol>
+              </div>
+            </div>
+            <p class="sim-say" id="sim-say" role="status">The write arrives, the connection drops, pgx retries, and the order is saved twice.</p>
+          </div>
+        </article>
+
+        <article class="case flip" id="sqlfluff">
+          <div class="case-text">
+            <p class="repo"><a href="https://github.com/sqlfluff/sqlfluff">sqlfluff</a> checks SQL for mistakes. 10k stars.</p>
+            <h3>Taught it the newest Postgres</h3>
+            <p>It rejected valid Postgres 16 and 17 code as broken. I tested real statements to find the gaps, then added each one.</p>
+            <p><a href="https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+author%3AShah-Aayush+is%3Amerged">See every merged change</a></p>
+          </div>
+          <ul class="sql">
+            {sql.map((s) => (
+              <li>
+                <pre><code>{s.code}</code></pre>
+                <a href={pr('sqlfluff/sqlfluff', s.n)}><span>{s.what}</span><span class="pass">Now accepted</span></a>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="case small">
+          <div class="case-text">
+            <p class="repo"><a href="https://github.com/prometheus-community/postgres_exporter">postgres_exporter</a> feeds Postgres health data to Prometheus. 3k stars.</p>
+            <h3>Made its password setup clear</h3>
+          </div>
+          <p>The docs now say which connection setting wins when two disagree, and why passwords belong in files. <a href={pr('prometheus-community/postgres_exporter', 1457)}>Read the change</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band d4" id="work">
+      <div class="wrap work">
+        <h2>My day job, and the ones before it.</h2>
+        <ol class="jobs">
+          {jobs.map((j) => (
+            <li>
+              <h3>{j.org}</h3>
+              <p class="when"><span>{j.role}</span><span>{j.when}</span></p>
+              <p>{j.what}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="early">
+          <h3>From my college years</h3>
+          <ul>
+            {early.map((e) => <li><a href={`https://github.com/Shah-Aayush/${e.name}`}>{e.name}</a><span>{e.what}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band d5" id="contact">
+    <div class="wrap end">
+      <h2>Building something agents should be able to use?</h2>
+      <p class="lede">I'd like to hear about it.</p>
+      <p><a class="mail" href={`mailto:${mail}`}>{mail}</a></p>
+      <ul class="links">
+        <li><a href="https://github.com/Shah-Aayush">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/aayushtheapple">LinkedIn</a></li>
+        <li><a href="https://stackoverflow.com/users/14343554/aayush-shah">Stack Overflow</a></li>
+      </ul>
     </div>
-  </section>
+  </footer>
+
+  <div class="agent" id="agent" hidden>
+    <div class="agent-bar"><span class="dot"></span><span>Scripted tour</span><button type="button" id="tour-stop">Stop</button></div>
+    <div class="cursor" id="cursor">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2l21 9-9 3.4L10.4 23z" fill="#ff6b3d" stroke="#06212a" stroke-width="1.5" stroke-linejoin="round" /></svg>
+      <span class="say" id="say" role="status"></span>
+    </div>
+  </div>
 </Base>
+
+<style>
+  /* Hero: one word-mark, cut by the waterline. */
+  .hero {
+    --fs: min((100vw - 2 * var(--gutter)) / 6.2, 177px);
+    --line: 52svh;
+    position: relative; min-height: max(100svh, 640px); overflow: clip;
+    background: linear-gradient(#eaf2f4, var(--sky) 54svh); color: var(--ink);
+    display: flex; flex-direction: column;
+  }
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 26px; font-weight: 550; position: relative; z-index: 5; }
+  .nav ul { display: flex; gap: clamp(16px, 2.6vw, 36px); }
+  .nav a { display: block; text-decoration: none; padding-block: 10px; }
+  .nav a:hover { text-decoration: underline; }
+  .claim {
+    position: absolute; inset-inline: 0; top: calc(var(--line) - var(--fs) * 0.5 - clamp(28px, 4vh, 48px)); transform: translateY(-100%);
+    font-size: clamp(1.5rem, 3.1vw, 2.625rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .surface { position: absolute; inset: var(--line) 0 0; }
+  .name, .sunk {
+    position: absolute; inset-inline: 0; top: calc(var(--fs) * -0.5); height: var(--fs);
+    font-size: var(--fs); line-height: 1; font-weight: 800; font-stretch: 84%; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap;
+  }
+  .name { animation: rise 1100ms var(--out) both; }
+  .sunk { color: #a9d6d8; }
+  .strip { position: absolute; inset-inline: var(--gutter) 0; top: calc(0.5em + var(--i) * 0.0105em); height: calc(0.0105em + 1px); overflow: hidden; color: color-mix(in srgb, #a9d6d8 calc(100% - var(--i) * 1.2%), #11616e); }
+  .drift { display: block; animation: drift 5.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.11s); --a: calc(2px + var(--i) * 0.16px); }
+  .slice { display: block; transform: translateY(calc(-0.5em - var(--i) * 0.0105em)); }
+  .sea { position: absolute; inset: 0; background: linear-gradient(#11616e, var(--d1) 45%, var(--d2)); }
+  .wave { position: absolute; left: 0; bottom: calc(100% - 2px); width: 2400px; min-width: 200%; height: 9px; fill: #11616e; animation: swell 14s linear infinite; }
+  .below {
+    position: relative; margin-top: calc(var(--line) + var(--fs) * 0.5 + clamp(28px, 5vh, 52px) - 99px); padding-bottom: 56px;
+    color: var(--foam); display: grid; gap: 28px; justify-items: start;
+  }
+  .below p { max-width: 46ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  [hidden] { display: none !important; }
+
+  @keyframes rise { from { transform: translateY(46%); } }
+  @keyframes drift { from { transform: translateX(calc(var(--a) * -1)); } to { transform: translateX(var(--a)); } }
+  @keyframes swell { to { transform: translateX(-400px); } }
+
+  /* Depth bands */
+  .band { padding-block: clamp(80px, 12vw, 168px); scroll-margin-top: -40px; }
+  .d2 { background: var(--d2); } .d3 { background: var(--d3); } .d4 { background: var(--d4); } .d5 { background: var(--d5); }
+
+  /* Periscope */
+  .peri { display: grid; gap: clamp(40px, 5vw, 72px); }
+  .peri-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 64px; align-items: end; }
+  .screen { position: relative; border-radius: 10px; overflow: hidden; background: #111; box-shadow: 0 0 0 1px var(--rule), 0 40px 80px -30px rgb(2 14 19 / 0.7); }
+  .screen video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  figcaption { margin-top: 14px; color: var(--mist); font-size: 0.9375rem; }
+  .vid { position: absolute; right: 14px; bottom: 14px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--ink); color: var(--foam); font-weight: 600; font-size: 0.9375rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; }
+  .facts p { margin-top: 8px; color: var(--mist); }
+  .peri-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; border-top: 1px solid var(--rule); padding-top: 32px; }
+  .peri-foot p { max-width: 52ch; }
+
+  /* Open source */
+  .os-head { display: grid; gap: 20px; }
+  .case { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(40px, 6vw, 96px); align-items: center; margin-top: clamp(64px, 8vw, 112px); }
+  .flip { grid-template-columns: 7fr 5fr; }
+  .flip .case-text { order: 2; }
+  .small { align-items: start; border-top: 1px solid var(--rule); padding-top: 40px; }
+  .case-text { display: grid; gap: 14px; }
+  .case-text h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.12; letter-spacing: -0.016em; text-wrap: balance; }
+  .case-text p, .small > p { color: var(--mist); max-width: 52ch; }
+  .case a { color: var(--foam); }
+
+  .sim { background: var(--sky); color: var(--ink); border-radius: 10px; padding: clamp(18px, 2.4vw, 28px); min-width: 0; }
+  .sim-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .seg { display: inline-flex; background: rgb(6 33 42 / 0.12); border-radius: 6px; padding: 3px; }
+  .seg button, .replay { min-height: 44px; padding: 0 16px; border: 0; background: none; border-radius: 4px; font-weight: 600; font-size: 0.9375rem; }
+  .seg button[aria-pressed='true'] { background: var(--ink); color: var(--foam); }
+  .replay { text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  .stage { display: grid; grid-template-columns: auto 1fr minmax(132px, 30%); align-items: center; min-height: 210px; margin-block: 14px; }
+  .node { font-weight: 650; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 6px; background: #f3f8f9; }
+  .db { display: grid; gap: 10px; padding-bottom: 16px; }
+  .rows { display: grid; gap: 8px; font-weight: 500; font-size: 0.9375rem; }
+  .row { padding: 8px 10px; border-radius: 4px; background: var(--d1); color: var(--foam); }
+  .r2 { background: var(--buoy); color: var(--ink); font-weight: 650; }
+  .sim[data-mode='after'] .r2 { visibility: hidden; }
+  .wire { position: relative; height: 2px; background: var(--ink); container-type: inline-size; }
+  .cut { position: absolute; left: 50%; top: -9px; width: 18px; height: 20px; margin-left: -9px; background: var(--sky); border-inline: 2px solid var(--ink); transform: skewX(-18deg); }
+  .packet { position: absolute; left: 0; top: -17px; padding: 5px 10px; border-radius: 4px; background: var(--ink); color: var(--foam); font-size: 0.8125rem; line-height: 24px; font-weight: 600; white-space: nowrap; opacity: 0; }
+  .sim-say { min-height: 3.2em; font-weight: 550; max-width: 60ch; }
+
+  .sql { border-top: 1px solid var(--rule); min-width: 0; }
+  .sql li { border-bottom: 1px solid var(--rule); padding-block: 18px; }
+  .sql pre { margin: 0; overflow-x: auto; font: 500 0.9375rem/1.55 var(--mono); }
+  .sql a { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; font-size: 0.9375rem; color: var(--mist); text-decoration: none; }
+  .sql a:hover span:first-child { text-decoration: underline; }
+  .pass { color: var(--ok); white-space: nowrap; }
+
+  /* Work */
+  .work { display: grid; gap: clamp(48px, 6vw, 88px); }
+  .work h2 { max-width: 17ch; }
+  .jobs li { display: grid; grid-template-columns: 2fr 2.4fr 7fr; gap: 8px 32px; padding-block: 28px; border-top: 1px solid var(--rule); }
+  .jobs h3 { font-size: 1.75rem; line-height: 1.1; }
+  .jobs p { max-width: 62ch; }
+  .when { color: var(--mist); font-size: 0.9375rem; display: grid; align-content: start; }
+  .early { display: grid; grid-template-columns: 4.4fr 7fr; gap: 16px 32px; }
+  .early li { display: flex; flex-wrap: wrap; gap: 2px 16px; padding-block: 7px; }
+  .early span { color: var(--mist); }
+
+  /* Seabed */
+  .end { display: grid; gap: 22px; }
+  .end h2 { max-width: 18ch; }
+  .mail { font-size: clamp(1.1875rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+  .links a { display: inline-block; padding-block: 10px; }
+
+  /* Agent tour */
+  .agent { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+  .agent-bar { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding-left: 16px; background: var(--ink); color: var(--foam); border-radius: 6px; box-shadow: 0 0 0 1px var(--rule), 0 10px 30px rgb(2 14 19 / 0.5); white-space: nowrap; pointer-events: auto; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--buoy); }
+  .agent-bar button { min-height: 44px; padding: 0 18px; margin-left: 6px; border: 0; border-left: 1px solid var(--rule); background: none; font-weight: 650; }
+  .cursor { position: absolute; left: 0; top: 0; transition: transform 1000ms cubic-bezier(0.5, 0, 0.1, 1); }
+  .cursor svg { transition: transform 140ms; }
+  .cursor.press svg { transform: scale(0.8); }
+  .say { position: absolute; left: 22px; top: 24px; width: max-content; max-width: min(290px, 62vw); padding: 8px 12px; border-radius: 4px; background: var(--buoy); color: var(--ink); font-weight: 600; font-size: 0.9375rem; line-height: 1.35; }
+  :global(.agent-target) { outline: 2px solid var(--buoy); outline-offset: 10px; border-radius: 3px; }
+
+  @media (max-width: 860px) {
+    .screen { overflow: visible; background: none; box-shadow: none; }
+    .screen video { border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); }
+    .vid { position: static; margin-top: 12px; border: 1px solid var(--rule); }
+    .hero { --fs: min((100vw - 2 * var(--gutter)) / 3.64, 150px); --line: 50svh; }
+    .name .l1, .name .l2, .slice .l1, .slice .l2 { display: block; }
+    .name { top: calc(var(--fs) * -1.36); height: auto; line-height: 0.86; }
+    .name .l2 { margin-top: 0; }
+    .slice .l1 { display: none; }
+    .claim { top: calc(var(--line) - var(--fs) * 1.36 - 26px); }
+    .below { justify-items: stretch; }
+    .below .btn { justify-content: center; flex: 1 1 auto; }
+    .peri-head, .facts, .case, .flip, .early { grid-template-columns: minmax(0, 1fr); }
+    .flip .case-text { order: 0; }
+    .facts { gap: 26px; }
+    .sql pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .jobs li { grid-template-columns: 1fr; }
+    .when { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  }
+  @media (max-width: 480px) {
+    .stage { grid-template-columns: 1fr; justify-items: stretch; gap: 0; }
+    .wire { width: 2px; height: 74px; justify-self: center; container-type: size; }
+    .cut { left: 50%; top: 50%; margin: -9px 0 0 -10px; width: 20px; height: 18px; border-inline: 0; border-block: 2px solid var(--ink); transform: skewY(-18deg); }
+    .packet { top: 0; left: 1px; translate: -50% 0; }
+  }
+</style>
+
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  // Demo video: loads only when it is close, plays only while visible.
+  const video = $<HTMLVideoElement>('#peri-video');
+  const toggle = $<HTMLButtonElement>('#peri-toggle');
+  let held = calm;
+  const label = () => (toggle.textContent = video.paused ? 'Play demo' : 'Pause');
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
+  toggle.hidden = false;
+  label();
+  toggle.addEventListener('click', () => { held = !video.paused; held ? video.pause() : video.play(); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) video.pause(); else if (!held) video.play().catch(() => {}); }, { threshold: 0.35 }).observe(video);
+
+  // The pgx bug, played out. A run id lets a new run cancel the old one.
+  const sim = $('#sim');
+  const packet = sim.querySelector<HTMLElement>('.packet')!;
+  const cut = sim.querySelector<HTMLElement>('.cut')!;
+  const [r1, r2] = sim.querySelectorAll<HTMLElement>('.row');
+  const simSay = $('#sim-say');
+  const ends = {
+    before: 'The write arrives, the connection drops, pgx retries, and the order is saved twice.',
+    after: 'The write arrives and the connection drops. pgx reports the error, so the order is saved once.',
+  };
+  let run = 0;
+  const show = (el: HTMLElement, on: boolean) => (el.style.opacity = on ? '1' : '0');
+
+  async function send() {
+    const wire = packet.parentElement!;
+    const down = wire.clientHeight > wire.clientWidth;
+    const dist = down ? wire.clientHeight - packet.offsetHeight : wire.clientWidth - packet.offsetWidth;
+    const to = down ? `translateY(${dist}px)` : `translateX(${Math.max(dist, 0)}px)`;
+    await packet.animate([{ transform: 'none', opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.88 }, { transform: to, opacity: 0 }], { duration: 1000, easing: 'cubic-bezier(.5,0,.2,1)' }).finished;
+  }
+  const land = (row: HTMLElement) => { show(row, true); row.animate([{ transform: 'translateY(-10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); };
+
+  async function play(mode: 'before' | 'after') {
+    const id = ++run;
+    const live = () => id === run;
+    sim.dataset.mode = mode;
+    sim.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.mode === mode)));
+    if (calm) { show(r1, true); show(r2, true); simSay.textContent = ends[mode]; return; }
+    show(r1, false); show(r2, false); show(cut, false);
+    simSay.textContent = 'Your app sends the order.';
+    await send(); if (!live()) return;
+    land(r1); await wait(450); if (!live()) return;
+    show(cut, true);
+    simSay.textContent = 'The connection drops before Postgres can reply.';
+    await wait(1500); if (!live()) return;
+    if (mode === 'after') { simSay.textContent = ends.after; return; }
+    show(cut, false);
+    simSay.textContent = 'pgx says it is safe to try again, so the order is sent again.';
+    await wait(500); if (!live()) return;
+    await send(); if (!live()) return;
+    land(r2);
+    simSay.textContent = ends.before;
+  }
+  sim.querySelectorAll<HTMLElement>('.seg button').forEach((b) => b.addEventListener('click', () => play(b.dataset.mode as 'before' | 'after')));
+  $('#sim-replay').addEventListener('click', () => play(sim.dataset.mode as 'before' | 'after'));
+  if (!calm) {
+    show(cut, false);
+    const once = new IntersectionObserver(([e]) => { if (e.isIntersecting) { once.disconnect(); if (!run) play('before'); } }, { threshold: 0.6 });
+    once.observe(sim);
+  } else show(cut, false);
+
+  // Scripted tour: an agent cursor that uses the page the way Periscope does.
+  const agent = $('#agent');
+  const cursor = $('#cursor');
+  const say = $('#say');
+  const start = $<HTMLButtonElement>('#tour-start');
+  type Step = { at: string; say: string; hold: number; do?: () => unknown };
+  const steps: Step[] = [
+    { at: '#periscope h2', say: 'This is his main project. I am a small imitation of it.', hold: 2600 },
+    { at: '.screen', say: 'The real one, finding a bug and filling in a form.', hold: 4200 },
+    { at: '#sim [data-mode="before"]', say: 'A real bug he fixed. Watch the order get saved twice.', hold: 5200, do: () => play('before') },
+    { at: '#sim [data-mode="after"]', say: 'And with his fix, it is saved once.', hold: 4200, do: () => play('after') },
+    { at: '#sqlfluff h3', say: 'Each of these used to fail. All merged.', hold: 2800 },
+    { at: '.jobs li', say: 'His day job.', hold: 2600 },
+    { at: '.mail', say: 'Over to you.', hold: 3200 },
+  ];
+  let tour = 0;
+  let target: Element | null = null;
+  const mark = (el: Element | null) => { target?.classList.remove('agent-target'); target = el; el?.classList.add('agent-target'); };
+  function stop(focus = false) {
+    if (!tour) return;
+    tour = 0; mark(null); agent.hidden = true;
+    ['wheel', 'touchmove'].forEach((t) => removeEventListener(t, onUser));
+    removeEventListener('keydown', onKey);
+    if (focus) start.focus({ preventScroll: true });
+  }
+  const onUser = () => stop();
+  const onKey = (e: KeyboardEvent) => { if (['Escape', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) stop(); };
+  const settled = () => new Promise<void>((done) => {
+    let y = -1, same = 0;
+    const tick = () => { same = scrollY === y ? same + 1 : 0; y = scrollY; same > 6 ? done() : requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  const point = (x: number, y: number) => (cursor.style.transform = `translate(${x}px, ${y}px)`);
+
+  start.hidden = false;
+  start.addEventListener('click', async () => {
+    const id = (tour = Date.now());
+    const live = () => tour === id;
+    const b = start.getBoundingClientRect();
+    agent.hidden = false;
+    say.textContent = 'Follow me.';
+    say.style.left = '22px';
+    point(b.left + 24, b.top + 20);
+    ['wheel', 'touchmove'].forEach((t) => addEventListener(t, onUser, { passive: true }));
+    addEventListener('keydown', onKey);
+    await wait(700);
+    for (const s of steps) {
+      if (!live()) return;
+      const el = document.querySelector(s.at)!;
+      mark(null);
+      el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      await settled(); if (!live()) return;
+      const r = el.getBoundingClientRect();
+      const x = Math.min(r.left + Math.min(r.width * 0.55, 420), innerWidth - 36);
+      const y = Math.min(r.top + Math.min(r.height * 0.7, innerHeight * 0.5), innerHeight - 110);
+      say.textContent = s.say;
+      say.style.left = `${Math.min(22, innerWidth - 14 - say.offsetWidth - x)}px`;
+      point(x, y);
+      await wait(calm ? 0 : 1000); if (!live()) return;
+      mark(el);
+      if (s.do) { cursor.classList.add('press'); await wait(140); cursor.classList.remove('press'); s.do(); }
+      await wait(s.hold);
+    }
+    if (live()) stop();
+  });
+  $('#tour-stop').addEventListener('click', () => stop(true));
+</script>

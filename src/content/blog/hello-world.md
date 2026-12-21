@@ -2,6 +2,7 @@
 title: "Building in public, starting now"
 description: "Why I'm putting up a portfolio and writing as I go — and what I'll be learning next."
 date: 2026-06-13
+draft: true
 ---
 
 This is the first post on my new site. The plan is simple: write things down as I build and learn, so the work compounds instead of evaporating.
